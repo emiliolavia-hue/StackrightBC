@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigChange × Stackright — Strategic Operating Blueprint</title>
+    <meta name="description" content="A tailored proposal for Brett Hogarth & Ian Potiatynyk — showing precisely how BigChange eliminates the paper trail, ends snagging disputes, and gives Stackright the infrastructure to scale.">
+    <meta name="author" content="BigChange">
+    <meta property="og:title" content="BigChange × Stackright — Strategic Operating Blueprint">
+    <meta property="og:description" content="The blueprint to move Stackright off fragmented spreadsheets and paper job cards into a single, automated operational platform.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://stackright.com/wp-content/uploads/2022/01/Rebrand-Featured-copy.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet">
+
+    <style>
+    /* ============================================================
+       DESIGN TOKENS & RESET
+    ============================================================ */
+    :root {
+        --navy:        #0A2240;
+        --navy-light:  #0d2d56;
+        --blue:        #0072CE;
+        --blue-light:  #3399e6;
+        --green:       #28E289;
+        --green-dark:  #1cb870;
+        --orange:      #FF6B00;
+        --orange-light:#FF8C33;
+        --red:         #E02B20;
+        --white:       #FFFFFF;
+        --off-white:   #F8F9FC;
+        --grey-100:    #F1F3F7;
+        --grey-200:    #E2E6EE;
+        --grey-400:    #9AA5B8;
+        --grey-600:    #5A6478;
+        --charcoal:    #1C2333;
+
+        --font-display: 'DM Serif Display', Georgia, serif;
+        --font-body:    'DM Sans', system-ui, sans-serif;
+
+        --r-sm:  0.5rem;
+        --r-md:  0.875rem;
+        --r-lg:  1.25rem;
+        --r-xl:  1.75rem;
+
+        --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+        --shadow-md:  0 4px 12px rgba(0,0,0,.1), 0 2px 4px rgba(0,0,0,.06);
+        --shadow-lg:  0 10px 30px rgba(0,0,0,.12), 0 4px 8px rgba(0,0,0,.06);
+        --shadow-xl:  0 20px 50px rgba(0,0,0,.18);
+
+        --transition: 0.28s cubic-bezier(.4,0,.2,1);
+
+        --max-w: 1200px;
+        --section-py: 6rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+        font-family: var(--font-body);
+        background: var(--white);
+        color: var(--charcoal);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ============================================================
+       LAYOUT UTILITIES
+    ============================================================ */
+    .container  { max-width: var(--max-w); margin: 0 auto; padding: 0 1.5rem; }
+    .container--sm { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+    section     { padding: var(--section-py) 0; }
+
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--blue);
+        background: rgba(0,114,206,.08);
+        border: 1px solid rgba(0,114,206,.2);
+        padding: 0.3rem 0.9rem;
+        border-radius: 99px;
+        margin-bottom: 1.25rem;
+    }
+    .section-label.green {
+        color: #16a34a;
+        background: rgba(40,226,137,.1);
+        border-color: rgba(40,226,137,.3);
+    }
+    .section-label.orange {
+        color: var(--orange);
+        background: rgba(255,107,0,.08);
+        border-color: rgba(255,107,0,.2);
+    }
+
+    .section-header { margin-bottom: 3.5rem; }
+    .section-header.center { text-align: center; }
+    .section-header h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+        color: var(--navy);
+        line-height: 1.15;
+        margin-bottom: 0.9rem;
+    }
+    .section-header p {
+        font-size: 1.05rem;
+        color: var(--grey-600);
+        max-width: 680px;
+    }
+    .section-header.center p { margin: 0 auto; }
+
+    /* ============================================================
+       STICKY NAVIGATION
+    ============================================================ */
+    #sticky-nav {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        z-index: 100;
+        background: rgba(10,34,64,.97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        padding: 0.75rem 0;
+        transform: translateY(-100%);
+        transition: transform var(--transition);
+    }
+    #sticky-nav.visible { transform: translateY(0); }
+    #sticky-nav .inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    #sticky-nav .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.8rem;
+        color: rgba(255,255,255,.6);
+        font-weight: 500;
+    }
+    #sticky-nav .nav-brand strong { color: #fff; }
+    #sticky-nav .nav-links {
+        display: flex;
+        gap: 0.25rem;
+        flex-wrap: wrap;
+    }
+    #sticky-nav .nav-links a {
+        color: rgba(255,255,255,.65);
+        font-size: 0.8rem;
+        font-weight: 500;
+        padding: 0.3rem 0.75rem;
+        border-radius: var(--r-sm);
+        transition: all var(--transition);
+        white-space: nowrap;
+    }
+    #sticky-nav .nav-links a:hover {
+        background: rgba(255,255,255,.1);
+        color: #fff;
+        text-decoration: none;
+    }
+    #sticky-nav .nav-cta {
+        background: var(--green);
+        color: var(--navy) !important;
+        font-weight: 700 !important;
+        padding: 0.4rem 1rem !important;
+    }
+    #sticky-nav .nav-cta:hover { background: var(--green-dark) !important; }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+        background: var(--navy);
+        position: relative;
+        overflow: hidden;
+        padding: 5.5rem 0 5rem;
+        text-align: center;
+    }
+    #hero::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 70% 60% at 20% 80%, rgba(0,114,206,.18) 0%, transparent 60%),
+            radial-gradient(ellipse 50% 50% at 80% 20%, rgba(40,226,137,.08) 0%, transparent 55%);
+        pointer-events: none;
+    }
+    /* Subtle grid texture */
+    #hero::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+        background-size: 48px 48px;
+        pointer-events: none;
+    }
+    #hero .container { position: relative; z-index: 1; }
+
+    .hero-logos {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 2.5rem;
+        flex-wrap: wrap;
+    }
+    .hero-logos img {
+        height: 54px;
+        border-radius: 0;
+        display: inline-block;
+    }
+    .hero-logos .logo-stackright {
+        height: 54px;
+        width: 54px;
+        object-fit: contain;
+    }
+    .hero-logos .logo-bigchange {
+        height: 54px;
+    }
+    .hero-logos .plus {
+        font-size: 1.25rem;
+        color: rgba(255,255,255,.3);
+        font-weight: 300;
+    }
+
+    .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--green);
+        background: rgba(40,226,137,.1);
+        border: 1px solid rgba(40,226,137,.25);
+        padding: 0.35rem 1rem;
+        border-radius: 99px;
+        margin-bottom: 1.5rem;
+    }
+
+    #hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.1rem, 5vw, 3.6rem);
+        color: #fff;
+        line-height: 1.1;
+        max-width: 960px;
+        margin: 0 auto 1.25rem;
+        letter-spacing: -0.01em;
+    }
+    #hero h1 em {
+        font-style: italic;
+        color: var(--green);
+    }
+
+    .hero-subhead {
+        font-size: clamp(1rem, 1.8vw, 1.175rem);
+        color: rgba(255,255,255,.7);
+        max-width: 720px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.7;
+        font-weight: 300;
+    }
+    .hero-subhead strong { color: rgba(255,255,255,.95); font-weight: 600; }
+
+    .hero-ctas {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+    }
+
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.825rem 1.9rem;
+        border-radius: var(--r-md);
+        font-weight: 600;
+        font-size: 0.975rem;
+        text-decoration: none;
+        transition: all var(--transition);
+        border: 2px solid transparent;
+        cursor: pointer;
+        font-family: var(--font-body);
+        white-space: nowrap;
+    }
+    .btn-primary {
+        background: var(--green);
+        color: var(--navy);
+        border-color: var(--green);
+        box-shadow: 0 0 0 0 rgba(40,226,137,.4);
+    }
+    .btn-primary:hover {
+        background: var(--green-dark);
+        border-color: var(--green-dark);
+        text-decoration: none;
+        box-shadow: 0 0 0 6px rgba(40,226,137,.15);
+        transform: translateY(-1px);
+    }
+    .btn-outline-white {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255,255,255,.35);
+    }
+    .btn-outline-white:hover {
+        background: rgba(255,255,255,.08);
+        border-color: rgba(255,255,255,.6);
+        color: #fff;
+        text-decoration: none;
+    }
+    .btn-outline-navy {
+        background: transparent;
+        color: var(--navy);
+        border-color: var(--grey-200);
+    }
+    .btn-outline-navy:hover {
+        background: var(--grey-100);
+        border-color: var(--grey-400);
+        text-decoration: none;
+    }
+    .btn-navy {
+        background: var(--navy);
+        color: #fff;
+        border-color: var(--navy);
+    }
+    .btn-navy:hover {
+        background: var(--navy-light);
+        text-decoration: none;
+        transform: translateY(-1px);
+    }
+
+    /* Video embed */
+    .video-outer {
+        max-width: 820px;
+        margin: 0 auto;
+    }
+    .video-frame {
+        position: relative;
+        padding-bottom: 56.25%;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06);
+    }
+    .video-frame iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    /* Hero stat strip */
+    .hero-stat-strip {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        flex-wrap: wrap;
+        border-top: 1px solid rgba(255,255,255,.08);
+        margin-top: 3.5rem;
+        padding-top: 2.5rem;
+    }
+    .hero-stat {
+        flex: 1;
+        min-width: 160px;
+        max-width: 220px;
+        text-align: center;
+        padding: 0 1.5rem;
+        border-right: 1px solid rgba(255,255,255,.08);
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat .stat-val {
+        font-family: var(--font-display);
+        font-size: 2.2rem;
+        color: var(--green);
+        display: block;
+        line-height: 1.1;
+    }
+    .hero-stat .stat-label {
+        font-size: 0.78rem;
+        color: rgba(255,255,255,.5);
+        line-height: 1.4;
+        margin-top: 0.3rem;
+        display: block;
+    }
+
+    /* ============================================================
+       PAIN DIAGNOSTIC SECTION
+    ============================================================ */
+    #pain {
+        background: var(--off-white);
+        padding: var(--section-py) 0;
+    }
+    .pain-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.25rem;
+    }
+    .pain-card {
+        background: var(--white);
+        border-radius: var(--r-lg);
+        padding: 1.75rem;
+        border: 1px solid var(--grey-200);
+        border-left: 4px solid var(--orange);
+        box-shadow: var(--shadow-sm);
+        transition: box-shadow var(--transition), transform var(--transition);
+    }
+    .pain-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-3px);
+    }
+    .pain-card .pain-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--r-sm);
+        background: rgba(255,107,0,.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+    }
+    .pain-card .pain-icon svg { width: 22px; height: 22px; stroke: var(--orange); }
+    .pain-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        color: var(--navy);
+        margin-bottom: 0.5rem;
+        line-height: 1.25;
+    }
+    .pain-card p {
+        font-size: 0.925rem;
+        color: var(--grey-600);
+        line-height: 1.6;
+        margin-bottom: 0.75rem;
+    }
+    .pain-card .pain-so-what {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--orange);
+        display: flex;
+        align-items: flex-start;
+        gap: 0.35rem;
+        line-height: 1.4;
+    }
+    .pain-card .pain-so-what::before { content: '↳'; flex-shrink: 0; }
+
+    /* Pull quote */
+    .pull-quote {
+        margin: 4rem auto;
+        max-width: 780px;
+        position: relative;
+        text-align: center;
+    }
+    .pull-quote blockquote {
+        font-family: var(--font-display);
+        font-size: clamp(1.4rem, 2.8vw, 2rem);
+        color: var(--navy);
+        font-style: italic;
+        line-height: 1.4;
+        position: relative;
+        padding: 0 2rem;
+    }
+    .pull-quote blockquote::before,
+    .pull-quote blockquote::after {
+        content: '\201C';
+        font-size: 6rem;
+        color: var(--green);
+        opacity: 0.25;
+        position: absolute;
+        font-family: Georgia, serif;
+        line-height: 0.8;
+    }
+    .pull-quote blockquote::before { top: 0.2rem; left: -0.5rem; }
+    .pull-quote blockquote::after { content: '\201D'; bottom: -1.5rem; right: -0.5rem; }
+    .pull-quote .attribution {
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--grey-400);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+    }
+    .pull-quote .attribution strong { color: var(--navy); }
+
+    /* ============================================================
+       STACKRIGHT WORKFLOW — THE KILLER SECTION
+    ============================================================ */
+    #workflow {
+        background: var(--navy);
+        padding: var(--section-py) 0;
+        overflow: hidden;
+        position: relative;
+    }
+    #workflow::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 60% 50% at 10% 50%, rgba(0,114,206,.15), transparent 60%),
+            radial-gradient(ellipse 40% 60% at 90% 30%, rgba(40,226,137,.06), transparent 55%);
+        pointer-events: none;
+    }
+    #workflow .section-header h2,
+    #workflow .section-header p { color: #fff; }
+    #workflow .section-header p { color: rgba(255,255,255,.6); }
+    #workflow .section-label { color: var(--green); background: rgba(40,226,137,.1); border-color: rgba(40,226,137,.25); }
+
+    .workflow-intro {
+        color: rgba(255,255,255,.65);
+        font-size: 0.95rem;
+        max-width: 680px;
+        margin: 0 auto 3rem;
+        text-align: center;
+        line-height: 1.7;
+    }
+    .workflow-intro strong { color: #fff; }
+
+    /* Scroll container on small screens */
+    .workflow-scroll {
+        overflow-x: auto;
+        padding-bottom: 1rem;
+        -webkit-overflow-scrolling: touch;
+    }
+    .workflow-scroll::-webkit-scrollbar { height: 4px; }
+    .workflow-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,.05); }
+    .workflow-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 2px; }
+
+    .workflow-track {
+        display: flex;
+        gap: 0;
+        min-width: 960px;
+        position: relative;
+    }
+    /* Connecting line */
+    .workflow-track::before {
+        content: '';
+        position: absolute;
+        top: 34px;
+        left: 4%;
+        right: 4%;
+        height: 2px;
+        background: linear-gradient(90deg, var(--blue) 0%, var(--green) 100%);
+        opacity: 0.35;
+        z-index: 0;
+    }
+
+    .wf-step {
+        flex: 1;
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 0.5rem;
+    }
+    .wf-node {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba(255,255,255,.12);
+        margin-bottom: 1rem;
+        flex-shrink: 0;
+        position: relative;
+        transition: all var(--transition);
+    }
+    .wf-node svg { width: 26px; height: 26px; }
+    .wf-node .wf-step-num {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--navy);
+        border: 1px solid rgba(255,255,255,.15);
+        font-size: 0.62rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255,255,255,.7);
+    }
+    .wf-step:hover .wf-node {
+        transform: scale(1.08);
+        border-color: rgba(255,255,255,.4);
+    }
+
+    /* Department colour themes */
+    .wf-step.dept-sales    .wf-node { background: rgba(255,107,0,.15); }
+    .wf-step.dept-sales    .wf-node svg { stroke: var(--orange); }
+    .wf-step.dept-tech     .wf-node { background: rgba(147,51,234,.15); }
+    .wf-step.dept-tech     .wf-node svg { stroke: #a855f7; }
+    .wf-step.dept-prod     .wf-node { background: rgba(20,184,166,.15); }
+    .wf-step.dept-prod     .wf-node svg { stroke: #14b8a6; }
+    .wf-step.dept-qc       .wf-node { background: rgba(234,179,8,.15); }
+    .wf-step.dept-qc       .wf-node svg { stroke: #eab308; }
+    .wf-step.dept-yard     .wf-node { background: rgba(59,130,246,.15); }
+    .wf-step.dept-yard     .wf-node svg { stroke: #60a5fa; }
+    .wf-step.dept-field    .wf-node { background: rgba(40,226,137,.12); }
+    .wf-step.dept-field    .wf-node svg { stroke: var(--green); }
+    .wf-step.dept-signoff  .wf-node { background: rgba(40,226,137,.2); border-color: rgba(40,226,137,.3); }
+    .wf-step.dept-signoff  .wf-node svg { stroke: var(--green); }
+    .wf-step.dept-aftercare .wf-node { background: rgba(0,114,206,.2); }
+    .wf-step.dept-aftercare .wf-node svg { stroke: var(--blue-light); }
+
+    .wf-step-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #fff;
+        text-align: center;
+        line-height: 1.3;
+        margin-bottom: 0.5rem;
+    }
+    .wf-step-dept {
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.6rem;
+        border-radius: 99px;
+        margin-bottom: 0.75rem;
+    }
+    .dept-sales    .wf-step-dept { background: rgba(255,107,0,.15);  color: #ff8c33; }
+    .dept-tech     .wf-step-dept { background: rgba(147,51,234,.15); color: #c084fc; }
+    .dept-prod     .wf-step-dept { background: rgba(20,184,166,.15); color: #2dd4bf; }
+    .dept-qc       .wf-step-dept { background: rgba(234,179,8,.15);  color: #fde047; }
+    .dept-yard     .wf-step-dept { background: rgba(59,130,246,.15); color: #93c5fd; }
+    .dept-field    .wf-step-dept { background: rgba(40,226,137,.12); color: var(--green); }
+    .dept-signoff  .wf-step-dept { background: rgba(40,226,137,.2);  color: var(--green); }
+    .dept-aftercare .wf-step-dept { background: rgba(0,114,206,.2);  color: #60a5fa; }
+
+    .wf-capability {
+        background: rgba(255,255,255,.04);
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: var(--r-md);
+        padding: 0.6rem 0.7rem;
+        font-size: 0.7rem;
+        color: rgba(255,255,255,.55);
+        text-align: center;
+        line-height: 1.4;
+        transition: all var(--transition);
+    }
+    .wf-step:hover .wf-capability {
+        background: rgba(255,255,255,.07);
+        border-color: rgba(255,255,255,.15);
+        color: rgba(255,255,255,.8);
+    }
+    .wf-capability strong {
+        display: block;
+        color: rgba(255,255,255,.8);
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+    }
+
+    /* Arrow between steps */
+    .wf-arrow {
+        display: none; /* Hidden — line handles it */
+    }
+
+    /* Workflow legend */
+    .workflow-legend {
+        display: flex;
+        gap: 1.25rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 2.5rem;
+    }
+    .wf-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.75rem;
+        color: rgba(255,255,255,.5);
+    }
+    .wf-legend-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    /* Automation callout strip */
+    .automation-strip {
+        margin-top: 3.5rem;
+        background: rgba(40,226,137,.06);
+        border: 1px solid rgba(40,226,137,.2);
+        border-radius: var(--r-lg);
+        padding: 1.75rem 2rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.5rem;
+        align-items: center;
+    }
+    .automation-strip .as-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(40,226,137,.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .automation-strip .as-icon svg { width: 26px; height: 26px; stroke: var(--green); }
+    .automation-strip h4 {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        color: #fff;
+        margin-bottom: 0.35rem;
+    }
+    .automation-strip p {
+        font-size: 0.875rem;
+        color: rgba(255,255,255,.6);
+        line-height: 1.6;
+    }
+    .automation-strip p strong { color: rgba(255,255,255,.85); }
+
+    /* ============================================================
+       CURRENT VS FUTURE
+    ============================================================ */
+    #transform { background: var(--white); }
+
+    .transform-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+    .transform-col {
+        border-radius: var(--r-xl);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+    }
+    .transform-col-head {
+        padding: 1.5rem 1.75rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .transform-col.current .transform-col-head { background: #fff5f0; border-bottom: 1px solid #ffe0cc; }
+    .transform-col.future  .transform-col-head { background: #f0fdf4; border-bottom: 1px solid #bbf7d0; }
+
+    .transform-col-head .col-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--r-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .transform-col.current .col-icon { background: rgba(255,107,0,.12); }
+    .transform-col.current .col-icon svg { stroke: var(--orange); width: 22px; height: 22px; }
+    .transform-col.future  .col-icon { background: rgba(40,226,137,.15); }
+    .transform-col.future  .col-icon svg { stroke: #16a34a; width: 22px; height: 22px; }
+
+    .col-head-text h3 {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        color: var(--navy);
+        line-height: 1.2;
+    }
+    .col-head-text span { font-size: 0.78rem; color: var(--grey-400); font-weight: 500; }
+
+    .transform-col-body { padding: 0.5rem 0; border: 1px solid var(--grey-200); border-top: none; border-radius: 0 0 var(--r-xl) var(--r-xl); }
+    .transform-row {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 0.75rem;
+        align-items: flex-start;
+        padding: 1rem 1.75rem;
+        border-bottom: 1px solid var(--grey-100);
+    }
+    .transform-row:last-child { border-bottom: none; }
+    .transform-row .tr-icon { margin-top: 0.15rem; flex-shrink: 0; }
+    .transform-row .tr-icon svg { width: 18px; height: 18px; }
+    .transform-col.current .tr-icon svg { stroke: var(--orange); }
+    .transform-col.future  .tr-icon svg { stroke: #16a34a; }
+    .transform-row h4 {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 0.2rem;
+        line-height: 1.3;
+    }
+    .transform-row p { font-size: 0.825rem; color: var(--grey-600); line-height: 1.5; }
+
+    /* ============================================================
+       BUSINESS CASE / VALUE CARDS
+    ============================================================ */
+    #value { background: var(--off-white); }
+
+    .value-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 3rem;
+    }
+    .value-card {
+        background: var(--white);
+        border-radius: var(--r-lg);
+        padding: 1.75rem;
+        border: 1px solid var(--grey-200);
+        box-shadow: var(--shadow-sm);
+        transition: all var(--transition);
+        position: relative;
+        overflow: hidden;
+    }
+    .value-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--blue), var(--green));
+        opacity: 0;
+        transition: opacity var(--transition);
+    }
+    .value-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .value-card:hover::before { opacity: 1; }
+    .value-card .vc-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: var(--r-md);
+        background: rgba(0,114,206,.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.1rem;
+    }
+    .value-card .vc-icon svg { width: 24px; height: 24px; stroke: var(--blue); }
+    .value-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        color: var(--navy);
+        margin-bottom: 0.6rem;
+        line-height: 1.25;
+    }
+    .value-card p { font-size: 0.875rem; color: var(--grey-600); line-height: 1.6; margin-bottom: 0.75rem; }
+    .value-card .so-what {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--blue);
+        line-height: 1.4;
+        border-top: 1px solid var(--grey-100);
+        padding-top: 0.75rem;
+        margin-top: 0.25rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.4rem;
+    }
+    .value-card .so-what::before { content: '→'; flex-shrink: 0; }
+
+    /* Metrics grid */
+    .metrics-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+        align-items: start;
+    }
+    .metric-card {
+        background: var(--white);
+        border-radius: var(--r-lg);
+        padding: 0;
+        border: 1px solid var(--grey-200);
+        box-shadow: var(--shadow-sm);
+        overflow: hidden;
+    }
+    .metric-card h4 {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--white);
+        background: var(--navy);
+        padding: 0.75rem 1.25rem;
+        margin: 0;
+    }
+    .metric-card ul { list-style: none; padding: 0; margin: 0; }
+    .metric-card li {
+        font-size: 0.855rem;
+        color: var(--grey-600);
+        padding: 0.75rem 1.25rem 0.75rem 2.25rem;
+        border-bottom: 1px solid var(--grey-100);
+        position: relative;
+        line-height: 1.5;
+    }
+    .metric-card li:last-child { border-bottom: none; }
+    .metric-card li::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--green);
+        position: absolute;
+        left: 1.1rem;
+        top: 1.05rem;
+        flex-shrink: 0;
+    }
+    .metric-card li strong {
+        color: var(--navy);
+        font-weight: 700;
+        font-size: 0.82rem;
+        display: block;
+        margin-bottom: 0.15rem;
+    }
+
+    /* ============================================================
+       SOCIAL PROOF / CASE STUDIES
+    ============================================================ */
+    #proof { background: var(--white); }
+    .proof-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+    .proof-card {
+        border-radius: var(--r-lg);
+        border: 1px solid var(--grey-200);
+        padding: 1.75rem;
+        display: flex;
+        flex-direction: column;
+        box-shadow: var(--shadow-sm);
+        transition: all var(--transition);
+    }
+    .proof-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .proof-logo-wrap {
+        height: 68px;
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        background: var(--off-white);
+        border-radius: var(--r-md);
+        border: 1px solid var(--grey-200);
+        margin-bottom: 1.25rem;
+    }
+    .proof-logo {
+        height: 32px;
+        max-width: 150px;
+        object-fit: contain;
+        object-position: left center;
+        display: block;
+    }
+    .proof-logo-text {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--navy);
+        display: block;
+    }
+    .proof-industry {
+        font-size: 0.75rem;
+        color: var(--grey-400);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+        margin-bottom: 0.75rem;
+        display: block;
+    }
+    .proof-stat {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        color: var(--blue);
+        margin-bottom: 0.75rem;
+        line-height: 1.2;
+    }
+    .proof-desc {
+        font-size: 0.875rem;
+        color: var(--grey-600);
+        flex-grow: 1;
+        line-height: 1.6;
+        margin-bottom: 1.25rem;
+    }
+    .proof-link {
+        font-weight: 700;
+        font-size: 0.85rem;
+        color: var(--blue);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+    .proof-link:hover { color: var(--navy); }
+    .proof-link svg { width: 16px; height: 16px; }
+
+    /* Garic proof banner */
+    .garic-banner {
+        margin-top: 2.5rem;
+        background: linear-gradient(135deg, #f0f8ff 0%, #e8f4fd 100%);
+        border: 1px solid rgba(0,114,206,.2);
+        border-radius: var(--r-lg);
+        padding: 1.5rem 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    .garic-banner .gb-icon {
+        width: 52px;
+        height: 52px;
+        background: rgba(0,114,206,.1);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .garic-banner .gb-icon svg { width: 26px; height: 26px; stroke: var(--blue); }
+    .garic-banner p { font-size: 0.925rem; color: var(--navy); line-height: 1.6; }
+    .garic-banner p strong { font-weight: 700; color: var(--navy); }
+    .garic-banner p em { font-style: italic; color: var(--blue); }
+
+    /* ============================================================
+       ROI CALCULATOR
+    ============================================================ */
+    #roi { background: var(--off-white); }
+
+    .calc-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 2rem;
+        background: var(--white);
+        border-radius: var(--r-xl);
+        padding: 2.5rem;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid var(--grey-200);
+    }
+    .calc-inputs h3 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        color: var(--navy);
+        margin-bottom: 1.5rem;
+    }
+    .calc-field { margin-bottom: 1.5rem; }
+    .calc-field label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 0.6rem;
+    }
+    .calc-field label .val-display {
+        font-family: var(--font-display);
+        color: var(--blue);
+        font-size: 1.05rem;
+    }
+    input[type="range"] {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        background: var(--grey-200);
+        border-radius: 3px;
+        outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 22px;
+        height: 22px;
+        background: var(--blue);
+        cursor: pointer;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 0 0 2px var(--blue), var(--shadow-sm);
+        transition: transform var(--transition);
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+
+    .calc-assumptions {
+        margin-top: 1.5rem;
+        border-radius: var(--r-md);
+        border: 1px solid var(--grey-200);
+        overflow: hidden;
+    }
+    .calc-assumptions summary {
+        background: var(--off-white);
+        padding: 0.75rem 1.1rem;
+        cursor: pointer;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--grey-600);
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        user-select: none;
+    }
+    .calc-assumptions summary::-webkit-details-marker { display: none; }
+    .calc-assumptions .chevron {
+        width: 14px; height: 14px;
+        stroke: var(--grey-400);
+        fill: none;
+        transition: transform var(--transition);
+        flex-shrink: 0;
+    }
+    .calc-assumptions[open] .chevron { transform: rotate(180deg); }
+    .calc-assumptions ul { list-style: none; padding: 0.25rem 0; margin: 0; background: var(--white); }
+    .calc-assumptions li {
+        font-size: 0.8rem;
+        color: var(--grey-600);
+        display: flex;
+        justify-content: space-between;
+        padding: 0.35rem 1.1rem;
+        border-bottom: 1px dashed var(--grey-200);
+    }
+    .calc-assumptions li:last-child { border-bottom: none; }
+    .calc-assumptions li span { font-weight: 600; color: var(--navy); }
+
+    .calc-results { text-align: center; }
+    .calc-total-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--grey-400);
+        margin-bottom: 0.4rem;
+    }
+    .calc-total-val {
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        color: var(--green);
+        line-height: 1;
+        margin-bottom: 0.35rem;
+    }
+    .calc-total-sub { font-size: 0.8rem; color: var(--grey-400); margin-bottom: 1.5rem; }
+
+    /* Donut */
+    .donut-wrap {
+        position: relative;
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 1rem;
+    }
+    .donut-svg { transform: rotate(-90deg); }
+    .donut-seg { fill: none; stroke-width: 18; transition: stroke-dasharray .5s ease; }
+    .donut-legend {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.5rem;
+    }
+    .dl-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: var(--grey-600); }
+    .dl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+    .calc-breakdown { display: flex; flex-direction: column; gap: 0.6rem; }
+    .breakdown-row {
+        background: var(--off-white);
+        border: 1px solid var(--grey-200);
+        border-radius: var(--r-md);
+        overflow: hidden;
+    }
+    .breakdown-row summary {
+        padding: 0.9rem 1.1rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--navy);
+        list-style: none;
+        user-select: none;
+        gap: 0.5rem;
+    }
+    .breakdown-row summary::-webkit-details-marker { display: none; }
+    .breakdown-row .bdr-right {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-shrink: 0;
+    }
+    .breakdown-row .bdr-total {
+        color: var(--green);
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+    }
+    .breakdown-row .chevron {
+        width: 14px; height: 14px;
+        stroke: var(--grey-400);
+        fill: none;
+        transition: transform var(--transition);
+        flex-shrink: 0;
+    }
+    .breakdown-row[open] .chevron { transform: rotate(180deg); }
+    .breakdown-row p {
+        padding: 0.75rem 1.1rem 1rem;
+        font-size: 0.8rem;
+        color: var(--grey-600);
+        border-top: 1px solid var(--grey-200);
+        background: var(--white);
+        line-height: 1.6;
+        margin: 0;
+    }
+
+    /* ROI vs investment callout */
+    .roi-vs-invest {
+        margin-top: 2rem;
+        background: var(--navy);
+        color: #fff;
+        border-radius: var(--r-lg);
+        padding: 1.5rem 2rem;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 1rem;
+        align-items: center;
+        text-align: center;
+    }
+    .roi-vs-invest .rvi-col h4 {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(255,255,255,.5);
+        margin-bottom: 0.35rem;
+    }
+    .roi-vs-invest .rvi-col .rvi-val {
+        font-family: var(--font-display);
+        font-size: 1.75rem;
+        line-height: 1;
+    }
+    .roi-vs-invest .rvi-col.invest .rvi-val { color: rgba(255,255,255,.7); }
+    .roi-vs-invest .rvi-col.savings .rvi-val { color: var(--green); }
+    .roi-vs-invest .rvi-divider {
+        font-size: 1.5rem;
+        color: rgba(255,255,255,.2);
+        font-weight: 300;
+    }
+
+    /* ============================================================
+       IMPLEMENTATION TIMELINE
+    ============================================================ */
+    #implementation { background: var(--white); }
+
+    .gantt-outer {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .gantt-table {
+        width: 100%;
+        min-width: 700px;
+        border-collapse: collapse;
+    }
+    .gantt-table thead th {
+        background: var(--navy);
+        color: rgba(255,255,255,.7);
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.6rem 0.75rem;
+        text-align: center;
+        letter-spacing: 0.05em;
+    }
+    .gantt-table thead th:first-child { text-align: left; border-radius: var(--r-sm) 0 0 0; }
+    .gantt-table thead th:last-child  { border-radius: 0 var(--r-sm) 0 0; }
+    .gantt-table tbody tr:nth-child(even) { background: var(--off-white); }
+    .gantt-table tbody tr:hover { background: rgba(0,114,206,.04); }
+    .gantt-table td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.85rem;
+        color: var(--navy);
+        border-bottom: 1px solid var(--grey-100);
+        vertical-align: middle;
+    }
+    .gantt-table td.phase-name {
+        font-weight: 700;
+        padding-left: 0.75rem;
+        white-space: nowrap;
+        color: var(--charcoal);
+        font-size: 0.825rem;
+    }
+    .gantt-cell { text-align: center; }
+    .gantt-block {
+        height: 28px;
+        border-radius: 4px;
+        display: block;
+        cursor: pointer;
+        transition: filter var(--transition), transform var(--transition);
+        box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    }
+    .gantt-block:hover { filter: brightness(1.1); transform: scaleY(1.05); }
+    .gantt-block.g-discovery { background: var(--blue); }
+    .gantt-block.g-pilot     { background: var(--orange); }
+    .gantt-block.g-rollout   { background: #60a5fa; }
+    .gantt-block.g-golive    { background: var(--green); }
+    .gantt-block.g-support   { background: var(--navy); color: #fff; }
+    .gantt-block.g-span      {
+        border-radius: 4px;
+        position: relative;
+    }
+    .gantt-block.g-span::after {
+        content: attr(data-label);
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+    .gantt-block.g-golive::after { color: var(--navy); }
+
+    /* details panel */
+    .gantt-detail-panel {
+        background: var(--off-white);
+        border: 1px solid var(--grey-200);
+        border-radius: var(--r-lg);
+        padding: 1.5rem 1.75rem;
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1.25rem;
+        align-items: flex-start;
+    }
+    .gdp-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--r-sm);
+        background: var(--navy);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .gdp-icon svg { width: 24px; height: 24px; stroke: #fff; }
+    .gdp-content h4 {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        color: var(--navy);
+        margin-bottom: 0.2rem;
+    }
+    .gdp-content .gdp-meta {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--blue);
+        margin-bottom: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+    .gdp-content p { font-size: 0.875rem; color: var(--grey-600); line-height: 1.6; }
+
+    .support-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+        margin-top: 3rem;
+    }
+    .support-card {
+        background: var(--off-white);
+        border: 1px solid var(--grey-200);
+        border-radius: var(--r-lg);
+        padding: 1.75rem;
+        text-align: center;
+        transition: all var(--transition);
+    }
+    .support-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .support-card img {
+        width: 100%;
+        height: 130px;
+        object-fit: cover;
+        border-radius: var(--r-md);
+        margin-bottom: 1rem;
+    }
+    .support-card h4 {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        color: var(--navy);
+        margin-bottom: 0.5rem;
+    }
+    .support-card p { font-size: 0.825rem; color: var(--grey-600); line-height: 1.6; }
+
+    /* ============================================================
+       NEXT STEPS / PRICING
+    ============================================================ */
+    #next-steps {
+        background: var(--navy);
+        padding: var(--section-py) 0;
+        position: relative;
+        overflow: hidden;
+    }
+    #next-steps::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(ellipse 50% 70% at 5% 50%, rgba(0,114,206,.2), transparent 55%),
+            radial-gradient(ellipse 40% 60% at 95% 30%, rgba(40,226,137,.1), transparent 55%);
+        pointer-events: none;
+    }
+
+    .pricing-card {
+        background: var(--white);
+        border-radius: var(--r-xl);
+        padding: 2.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+        box-shadow: var(--shadow-xl);
+        border-top: 5px solid var(--blue);
+        position: relative;
+        z-index: 1;
+    }
+    .pricing-card h3 {
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        color: var(--navy);
+        margin-bottom: 0.5rem;
+    }
+    .pricing-card > p {
+        font-size: 0.975rem;
+        color: var(--grey-600);
+        margin-bottom: 1.75rem;
+        line-height: 1.65;
+    }
+    .package-includes {
+        background: var(--off-white);
+        border-radius: var(--r-md);
+        padding: 1.25rem 1.5rem;
+        margin-bottom: 1.75rem;
+        border: 1px solid var(--grey-200);
+    }
+    .package-includes h4 {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--blue);
+        margin-bottom: 0.75rem;
+    }
+    .package-includes ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .package-includes li {
+        font-size: 0.875rem;
+        color: var(--navy);
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        line-height: 1.4;
+    }
+    .package-includes li::before {
+        content: '✓';
+        color: var(--green-dark);
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .quote-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1.75rem;
+        font-size: 0.9rem;
+    }
+    .quote-table thead th {
+        background: var(--navy);
+        color: rgba(255,255,255,.8);
+        padding: 0.75rem 1rem;
+        text-align: left;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+    .quote-table thead th:first-child { border-radius: var(--r-sm) 0 0 0; }
+    .quote-table thead th:last-child  { border-radius: 0 var(--r-sm) 0 0; text-align: right; }
+    .quote-table tbody tr { border-bottom: 1px solid var(--grey-100); transition: background var(--transition); }
+    .quote-table tbody tr:hover { background: rgba(0,114,206,.03); }
+    .quote-table td { padding: 0.9rem 1rem; vertical-align: top; }
+    .quote-table td:last-child { text-align: right; font-weight: 700; color: var(--navy); white-space: nowrap; }
+    .qt-sku { font-size: 0.7rem; font-weight: 700; color: var(--blue); display: block; margin-bottom: 0.15rem; font-family: monospace; letter-spacing: 0.05em; }
+    .qt-name { font-weight: 700; color: var(--navy); display: block; margin-bottom: 0.15rem; }
+    .qt-desc { font-size: 0.78rem; color: var(--grey-400); line-height: 1.4; }
+    .qt-unit { color: var(--grey-600); font-weight: 500; font-size: 0.875rem; white-space: nowrap; }
+    .quote-table .total-row { background: var(--off-white); }
+    .quote-table .total-row td {
+        border-top: 2px solid var(--navy);
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--navy);
+    }
+
+    .price-highlight {
+        background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+        border: 1px solid #86efac;
+        border-radius: var(--r-md);
+        padding: 1.1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 2rem;
+    }
+    .price-highlight p { font-size: 0.875rem; color: #166534; line-height: 1.5; }
+    .price-highlight strong { font-size: 1.1rem; color: #14532d; }
+    .price-highlight .ph-stat { text-align: right; flex-shrink: 0; }
+    .price-highlight .ph-stat .ph-val {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        color: #16a34a;
+        line-height: 1;
+        display: block;
+    }
+    .price-highlight .ph-stat small { font-size: 0.72rem; color: #166534; }
+
+    .next-steps-list { counter-reset: step; margin-bottom: 2rem; }
+    .next-steps-list .ns-step {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1rem;
+        padding: 1.1rem 0;
+        border-bottom: 1px solid var(--grey-100);
+        align-items: flex-start;
+    }
+    .next-steps-list .ns-step:last-child { border-bottom: none; }
+    .ns-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--navy);
+        color: #fff;
+        font-size: 0.8rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+    }
+    .ns-content h4 { font-size: 0.925rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+    .ns-content p  { font-size: 0.825rem; color: var(--grey-600); line-height: 1.5; }
+
+    .cta-block {
+        text-align: center;
+        padding-top: 0.5rem;
+    }
+    .cta-block .btn { font-size: 1.05rem; padding: 1rem 2.5rem; }
+    .cta-block .cta-sub {
+        margin-top: 0.75rem;
+        font-size: 0.78rem;
+        color: var(--grey-400);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+        background: var(--navy);
+        border-top: 1px solid rgba(255,255,255,.07);
+        padding: 2.5rem 0;
+        text-align: center;
+    }
+    footer p { color: rgba(255,255,255,.4); font-size: 0.825rem; margin-bottom: 0.4rem; }
+    footer p:first-child { color: rgba(255,255,255,.7); font-size: 0.9rem; }
+
+    /* ============================================================
+       ANIMATIONS (CSS-only)
+    ============================================================ */
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-up {
+        animation: fadeUp .65s cubic-bezier(.4,0,.2,1) both;
+    }
+    .anim-delay-1 { animation-delay: .1s; }
+    .anim-delay-2 { animation-delay: .22s; }
+    .anim-delay-3 { animation-delay: .34s; }
+    .anim-delay-4 { animation-delay: .46s; }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+        .value-grid { grid-template-columns: 1fr 1fr; }
+        .transform-grid { grid-template-columns: 1fr; }
+        .calc-wrapper { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+        :root { --section-py: 4rem; }
+        #sticky-nav .nav-links { display: none; }
+        .hero-stat-strip { gap: 1rem; flex-direction: column; }
+        .hero-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,.08); max-width: 100%; width: 100%; padding: 0.75rem 0; }
+        .hero-stat:last-child { border-bottom: none; }
+        .value-grid { grid-template-columns: 1fr; }
+        .proof-grid { grid-template-columns: 1fr; }
+        .support-grid { grid-template-columns: 1fr; }
+        .package-includes ul { grid-template-columns: 1fr; }
+        .quote-table thead { display: none; }
+        .quote-table, .quote-table tbody, .quote-table tr, .quote-table td { display: block; width: 100%; }
+        .quote-table tr { margin-bottom: 1rem; border: 1px solid var(--grey-200); border-radius: var(--r-md); padding: 1rem; }
+        .quote-table td { border-bottom: none; padding: 0.35rem 0; text-align: left !important; }
+        .quote-table .total-row { background: var(--off-white); border-radius: var(--r-md); }
+        .roi-vs-invest { grid-template-columns: 1fr; }
+        .roi-vs-invest .rvi-divider { display: none; }
+        .price-highlight { flex-direction: column; align-items: flex-start; }
+        .price-highlight .ph-stat { text-align: left; }
+        .automation-strip { grid-template-columns: 1fr; }
+        .garic-banner { flex-direction: column; }
+        .gantt-detail-panel { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+        #hero h1 { font-size: 1.85rem; }
+        .btn { padding: 0.7rem 1.25rem; font-size: 0.9rem; }
+        .pull-quote blockquote { padding: 0 0.5rem; font-size: 1.3rem; }
+    }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================
+     STICKY NAV
+============================================================ -->
+<nav id="sticky-nav" aria-label="Proposal navigation">
+    <div class="container inner">
+        <div class="nav-brand">
+            <strong>BigChange</strong><span>× Stackright</span>
+        </div>
+        <div class="nav-links">
+            <a href="#pain">The Problem</a>
+            <a href="#workflow">Your Workflow</a>
+            <a href="#value">The Value</a>
+            <a href="#roi">ROI Calculator</a>
+            <a href="#implementation">Timeline</a>
+            <a href="#next-steps" class="nav-cta">View Pricing →</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+    <div class="container">
+
+        <div class="hero-logos anim-fade-up">
+            <img src="https://stackright.com/wp-content/uploads/2021/10/Stackright_favicon.png" alt="Stackright" class="logo-stackright" onerror="this.style.display='none'">
+            <span class="plus">+</span>
+            <img src="https://i.postimg.cc/ydbgqXFm/Big-Change-White.png" alt="BigChange" class="logo-bigchange" onerror="this.style.display='none'">
+        </div>
+
+        <div class="hero-eyebrow anim-fade-up anim-delay-1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Strategic Operating Blueprint — Prepared for Brett Hogarth & Ian Potiatynyk
+        </div>
+
+        <h1 class="anim-fade-up anim-delay-2">
+            26 People Searching Hundreds of Emails<br>
+            <em>Is Not a System.</em>
+        </h1>
+
+        <p class="hero-subhead anim-fade-up anim-delay-3">
+            Stackright grew <strong>30% last year</strong> and will grow another <strong>20% this year</strong> — before Newspace is even in the picture. Your current operation runs on paper PDIs, WhatsApp threads, and handwritten job cards. This proposal shows exactly what that's costing you, and how BigChange fixes it.
+        </p>
+
+        <div class="hero-ctas anim-fade-up anim-delay-4">
+            <a href="#next-steps" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                View Pricing & Sign-Off
+            </a>
+            <a href="#workflow" class="btn btn-outline-white">See Your Workflow Mapped</a>
+        </div>
+
+        <div class="video-outer anim-fade-up anim-delay-4">
+            <div class="video-frame">
+                <iframe src="https://copilot.clari.com/guest/sharedCall/69bc72422e17da116922024f?callId=e3a85027-cd73-4670-8d2a-dc23d95fa091&callTitle=BigChange%20Demonstration%20for%20Stackright" allowfullscreen title="BigChange Demonstration for Stackright"></iframe>
+            </div>
+        </div>
+
+        <div class="hero-stat-strip">
+            <div class="hero-stat">
+                <span class="stat-val">30%</span>
+                <span class="stat-label">Revenue growth last year<br>at Stackright alone</span>
+            </div>
+            <div class="hero-stat">
+                <span class="stat-val">26</span>
+                <span class="stat-label">People searching through<br>hundreds of emails daily</span>
+            </div>
+            <div class="hero-stat">
+                <span class="stat-val">£1.3m</span>
+                <span class="stat-label">Largest project signed off<br>on paper with no digital trail</span>
+            </div>
+            <div class="hero-stat">
+                <span class="stat-val">20%</span>
+                <span class="stat-label">Of Brett's day recoverable<br>with one centralised view</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================
+     PAIN DIAGNOSTIC
+============================================================ -->
+<section id="pain">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label orange">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Where the Business is Bleeding
+            </div>
+            <h2>Five Operational Drains — and the Financial Cost of Each</h2>
+            <p>These aren't abstract inefficiencies. They were raised by Brett and Ian in your own words. Each one is a direct drain on margin, management time, or both.</p>
+        </div>
+
+        <div class="pain-grid">
+
+            <div class="pain-card">
+                <div class="pain-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <h3>The Paper PDI Liability</h3>
+                <p>Your PDI process only gets done "when there's time." Units leave the yard with no timestamped, photographic evidence of condition. When something fails on site, you have nothing to defend yourself with.</p>
+                <span class="pain-so-what">Every undefended snagging call-out on a £30k–£1.3m project is warranty cost you've already paid to earn.</span>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <h3>The Subbie Coordination Black Hole</h3>
+                <p>Ian and his team coordinate subbies, cranes, and hauliers by phone at all hours. When one booking shifts — the entire diary collapses. Ian scrambles. Projects slip. Customers feel it.</p>
+                <span class="pain-so-what">Ian's value is in running exceptional installations — not being a full-time scheduling coordinator.</span>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="3"/></svg>
+                </div>
+                <h3>The 26-Inbox Bottleneck</h3>
+                <p>Project status lives across SharePoint, Excel, email, and Project Planner. When Brett needs to know where a unit is, he has to ask someone. When sales ring asking, he's drawing on memory for 500 live jobs.</p>
+                <span class="pain-so-what">Brett estimates a 20% daily time tax on management visibility alone — that's one full day per week.</span>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>The Compliance Audit Gap</h3>
+                <p>Electrical tests and water tests are being done — but the evidence is on paper, often photo-dragged manually into a report "when there's time." If a unit arrives on site with a fault, there's no bulletproof PDR to defend with.</p>
+                <span class="pain-so-what">No digital evidence chain means the cost of any dispute defaults to you, regardless of where the fault originated.</span>
+            </div>
+
+            <div class="pain-card">
+                <div class="pain-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                </div>
+                <h3>The Growth Ceiling</h3>
+                <p>Stackright grew 30% last year. You'll grow another 20% this year. Newspace is now under the same roof. A third cabin business has just been acquired. Your current system — spreadsheets and email chains — was built for half of where you are now.</p>
+                <span class="pain-so-what">Every percentage point of growth amplifies every one of the inefficiencies above. The ceiling isn't the market — it's the infrastructure.</span>
+            </div>
+
+        </div>
+
+        <div class="pull-quote">
+            <blockquote>
+                "I probably get 20% of my day back straight away. If I can just say — log into the app and see where everything is."
+            </blockquote>
+            <div class="attribution"><strong>Brett Hogarth</strong>, Commercial Director — Stackright</div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================
+     THE STACKRIGHT WORKFLOW — UNIQUE DIFFERENTIATOR
+============================================================ -->
+<section id="workflow">
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                Built for Your Exact Process
+            </div>
+            <h2>The Stackright Operating System, Rebuilt in BigChange</h2>
+        </div>
+
+        <p class="workflow-intro">
+            This isn't a generic workflow. Every stage below maps <strong>directly to how Stackright builds, delivers, and installs units</strong> — from the first sales inquiry through to 12-month electrical testing aftercare. Each node shows the BigChange capability that owns that stage.
+        </p>
+
+        <div class="workflow-scroll">
+            <div class="workflow-track">
+
+                <div class="wf-step dept-sales">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span class="wf-step-num">1</span>
+                    </div>
+                    <div class="wf-step-title">Sales<br>Inquiry</div>
+                    <span class="wf-step-dept">Sales</span>
+                    <div class="wf-capability"><strong>CRM + Opportunity</strong>Logged centrally, not on a salesperson's spreadsheet</div>
+                </div>
+
+                <div class="wf-step dept-tech">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <span class="wf-step-num">2</span>
+                    </div>
+                    <div class="wf-step-title">Technical<br>Scope & BOM</div>
+                    <span class="wf-step-dept">Technical</span>
+                    <div class="wf-capability"><strong>Auto-triggered job</strong>CRM completion fires a Technical job with drawings attached</div>
+                </div>
+
+                <div class="wf-step dept-prod">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        <span class="wf-step-num">3</span>
+                    </div>
+                    <div class="wf-step-title">Production<br>1st & 2nd Fit</div>
+                    <span class="wf-step-dept">Production</span>
+                    <div class="wf-capability"><strong>Group job + stages</strong>First fit, second fit tracked as sequential jobs with status flags</div>
+                </div>
+
+                <div class="wf-step dept-qc">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        <span class="wf-step-num">4</span>
+                    </div>
+                    <div class="wf-step-title">QC & Digital<br>PDI</div>
+                    <span class="wf-step-dept">QC / Compliance</span>
+                    <div class="wf-capability"><strong>Digital checklist + photos</strong>Electrical & water tests evidenced with timestamps. Bulletproof PDR.</div>
+                </div>
+
+                <div class="wf-step dept-yard">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        <span class="wf-step-num">5</span>
+                    </div>
+                    <div class="wf-step-title">Yard Load &<br>Despatch</div>
+                    <span class="wf-step-dept">Yard</span>
+                    <div class="wf-capability"><strong>Load photos + auto SMS</strong>Yard supervisor photos unit on haulier. Customer gets automated ETA text.</div>
+                </div>
+
+                <div class="wf-step dept-field">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <span class="wf-step-num">6</span>
+                    </div>
+                    <div class="wf-step-title">Site Prep<br>(Lifting Plan)</div>
+                    <span class="wf-step-dept">Ian's Team — Field</span>
+                    <div class="wf-capability"><strong>Pre-work job (10 wks out)</strong>Ground conditions, lifting plans — scheduled 10 weeks ahead in the same project thread</div>
+                </div>
+
+                <div class="wf-step dept-field">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        <span class="wf-step-num">7</span>
+                    </div>
+                    <div class="wf-step-title">Site Drop &<br>Install</div>
+                    <span class="wf-step-dept">Ian's Team — Field</span>
+                    <div class="wf-capability"><strong>Mobile app + RAMS digital</strong>Risk assessments, before/after photos, subbie management — all on tablet, offline-capable</div>
+                </div>
+
+                <div class="wf-step dept-signoff">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+                        <span class="wf-step-num">8</span>
+                    </div>
+                    <div class="wf-step-title">Customer<br>Sign-Off</div>
+                    <span class="wf-step-dept">Ian's Team — Field</span>
+                    <div class="wf-capability"><strong>Digital signature + timestamp</strong>Customer will "sign their life away in blood" — with a legally defensible, time-stamped, photographic record</div>
+                </div>
+
+                <div class="wf-step dept-aftercare">
+                    <div class="wf-node">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        <span class="wf-step-num">9</span>
+                    </div>
+                    <div class="wf-step-title">R&M &<br>Aftercare</div>
+                    <span class="wf-step-dept">After Sales</span>
+                    <div class="wf-capability"><strong>Recurring jobs + R&M packages</strong>12-month electrical testing, scheduled automatically. New revenue stream.</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="workflow-legend">
+            <div class="wf-legend-item"><span class="wf-legend-dot" style="background:#FF8C33"></span>Sales</div>
+            <div class="wf-legend-item"><span class="wf-legend-dot" style="background:#a855f7"></span>Technical</div>
+            <div class="wf-legend-item"><span class="wf-legend-dot" style="background:#14b8a6"></span>Production</div>
+            <div class="wf-legend-item"><span class="wf-legend-dot" style="background:#eab308"></span>QC / Compliance</div>
+            <div class="wf-legend-item"><span class="wf-legend-dot" style="background:#60a5fa"></span>Yard</div>
+            <div class="wf-legend-item"><span class="wf-legend-dot" style="background:#28E289"></span>Ian's Field Team</div>
+            <div class="wf-legend-item"><span class="wf-legend-dot" style="background:#60a5fa"></span>After Sales</div>
+        </div>
+
+        <div class="automation-strip">
+            <div class="as-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div>
+                <h4>The Trigger Chain — No Manual Handoffs</h4>
+                <p>Unit passes QC → <strong>Yard supervisor is automatically alerted</strong> → Unit is loaded and photographed → <strong>Automated SMS fires to site manager with ETA</strong> → Ian's crew sees updated status on tablet → <strong>Sign-off triggers invoice.</strong> Every handoff that currently happens via phone call or WhatsApp becomes an automated workflow trigger. Zero manual chasing.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================
+     CURRENT vs FUTURE
+============================================================ -->
+<section id="transform">
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label orange">Where You Are vs Where You're Going</div>
+            <h2>From Reactive & Manual to Proactive & Automated</h2>
+        </div>
+        <div class="transform-grid">
+
+            <!-- CURRENT -->
+            <div class="transform-col current">
+                <div class="transform-col-head">
+                    <div class="col-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    </div>
+                    <div class="col-head-text">
+                        <h3>Current State</h3>
+                        <span>Today's operation</span>
+                    </div>
+                </div>
+                <div class="transform-col-body">
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                        <div>
+                            <h4>Inboxes as a Database</h4>
+                            <p>Project status hidden across SAP, SharePoint, email, and Excel — 26 people chasing the same information in different places.</p>
+                        </div>
+                    </div>
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                        <div>
+                            <h4>Paper PDIs & Handwritten Job Cards</h4>
+                            <p>Compliance evidence on paper — risking loss, delay, and zero legal defence when snagging claims land.</p>
+                        </div>
+                    </div>
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                        <div>
+                            <h4>Subbie Scheduling by Phone</h4>
+                            <p>One booking change cascades into frantic rearranging — cranes, hauliers, and subbies coordinated via calls at all hours.</p>
+                        </div>
+                    </div>
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                        <div>
+                            <h4>Undefended Customer Sign-Offs</h4>
+                            <p>Snagging disputes landed without a photographic, timestamped record — Stackright goes back to site and absorbs the cost.</p>
+                        </div>
+                    </div>
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+                        <div>
+                            <h4>No Scalable Infrastructure</h4>
+                            <p>Newspace is now under the same MD. A third cabin business just acquired. The current system cannot absorb what's coming.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FUTURE -->
+            <div class="transform-col future">
+                <div class="transform-col-head">
+                    <div class="col-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </div>
+                    <div class="col-head-text">
+                        <h3>Future State — BigChange</h3>
+                        <span>The operating system Stackright deserves</span>
+                    </div>
+                </div>
+                <div class="transform-col-body">
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                        <div>
+                            <h4>One Screen. Every Unit. Every Stage.</h4>
+                            <p>Brett opens an app and sees every project, every unit, every stage — in real time, without asking anyone.</p>
+                        </div>
+                    </div>
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                        <div>
+                            <h4>100% Digital Compliance Chain</h4>
+                            <p>Ian's crew captures RAMS, before/after photos, and electrical test evidence on tablet — timestamped and cloud-stored the moment the job is done.</p>
+                        </div>
+                    </div>
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                        <div>
+                            <h4>Drag-and-Drop Scheduling with Live Tracking</h4>
+                            <p>Subbies, vehicles, and cranes managed visually. One change updates everything. Customers get automated ETAs via SMS.</p>
+                        </div>
+                    </div>
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                        <div>
+                            <h4>Watertight Digital Sign-Offs</h4>
+                            <p>Customer signs on tablet. Photos, signature, and timestamp locked into the job record. Snagging disputes become easy to defend — or dismiss.</p>
+                        </div>
+                    </div>
+                    <div class="transform-row">
+                        <div class="tr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+                        <div>
+                            <h4>Built to Scale Across All Three Sites</h4>
+                            <p>This proposal covers Stackright in the first instance. But BigChange is built to scale — adding Newspace and the third acquisition means replicating one proven configuration, not starting from scratch. One operating standard across the group is a realistic near-term outcome.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ============================================================
+     BUSINESS VALUE
+============================================================ -->
+<section id="value">
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label green">The Financial Case</div>
+            <h2>Every Capability Tied to a Financial Outcome</h2>
+            <p>Features don't matter. Financial outcomes do. Here's what BigChange moves.</p>
+        </div>
+
+        <div class="value-grid">
+
+            <div class="value-card">
+                <div class="vc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <h3>Margin Defence: Eliminate the Snagging Tax</h3>
+                <p>Digital, timestamped sign-offs mean every unit handover on every project — from £30k to £1.3m — is legally defensible. When a customer claims wear-and-tear that existed before delivery, you prove it instantly.</p>
+                <span class="so-what">Warranty call-out costs drop. Margin stays where it was earned.</span>
+            </div>
+
+            <div class="value-card">
+                <div class="vc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></svg></div>
+                <h3>Management Time Recovery: Brett's 20%</h3>
+                <p>Brett said it directly: one centralised view gives him 20% of his day back. At director level, that's not a productivity gain — it's strategic capacity recovered for business development, Newspace integration, and group-level oversight.</p>
+                <span class="so-what">At director-level value, 20% of a working week is a meaningful OpEx recovery within months.</span>
+            </div>
+
+            <div class="value-card">
+                <div class="vc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                <h3>Scale Without Headcount</h3>
+                <p>Stackright grew 30% last year. Newspace is now under the same roof. A third acquisition just landed. Each of these adds project volume — and every percentage point of growth currently adds proportional admin burden on top of it.</p>
+                <span class="so-what">BigChange absorbs the volume. Growth becomes a revenue story, not a staffing one.</span>
+            </div>
+
+            <div class="value-card">
+                <div class="vc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+                <h3>Subbie Coordination — From Chaos to Control</h3>
+                <p>Every subbie, crane slot, and haulier despatch managed in a single drag-and-drop schedule. When something shifts, the knock-on is visible immediately — not discovered when Ian's already on site with a crew waiting.</p>
+                <span class="so-what">Eliminates the rescheduling cost and the customer relationship damage that comes with it.</span>
+            </div>
+
+            <div class="value-card">
+                <div class="vc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+                <h3>New Revenue: R&M Aftercare Packages</h3>
+                <p>Ian raised this directly: 12-month electrical testing and scheduled aftercare aren't currently offered as a product. BigChange makes recurring jobs automatic — set once, and the system schedules, dispatches, and invoices.</p>
+                <span class="so-what">A new predictable revenue line, with near-zero additional overhead to run it.</span>
+            </div>
+
+            <div class="value-card">
+                <div class="vc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                <h3>Faster Invoicing — Shrink the Billing Cycle</h3>
+                <p>Currently, billing waits for paperwork to return and be re-keyed into SAP. With BigChange, the digital sign-off on site triggers the invoice workflow automatically.</p>
+                <span class="so-what">On a £1.3m project, every day shaved off the billing cycle is meaningful cash flow recovered.</span>
+            </div>
+
+        </div>
+
+        <!-- Success Metrics -->
+        <div style="margin-top: 4rem;">
+            <div class="section-header">
+                <div class="section-label">Measuring the Impact</div>
+                <h2>How You'll Know It's Working</h2>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Operational KPIs</h4>
+                    <ul>
+                        <li><strong>First-Time Sign-Off Rate</strong>% of units handed over with zero snagging disputes raised within 30 days.</li>
+                        <li><strong>Compliance Adherence</strong>100% of vehicle checks and RAMS completed before work starts — tracked automatically.</li>
+                        <li><strong>Status Query Volume</strong>Reduction in "where is project X?" calls to Brett and the management team. Target: near zero.</li>
+                        <li><strong>Subbie No-Show Rate</strong>% of subcontractor jobs rescheduled due to miscommunication — should trend to zero within 90 days.</li>
+                    </ul>
+                </div>
+                <div class="metric-card">
+                    <h4>Financial KPIs</h4>
+                    <ul>
+                        <li><strong>Warranty Call-Out Costs</strong>Monthly cost of return snagging visits — baseline now, track the decline from Month 1.</li>
+                        <li><strong>Days to Invoice</strong>Average lag between digital sign-off on site and invoice raised. Target: same day.</li>
+                        <li><strong>Admin Cost Per Project</strong>Admin overhead as a % of project value — should fall as volume increases without adding headcount.</li>
+                        <li><strong>R&M Revenue</strong>New aftercare package revenue per quarter from recurring job schedules.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================
+     SOCIAL PROOF
+============================================================ -->
+<section id="proof">
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label">Proof It Works</div>
+            <h2>What BigChange Has Done for Businesses Like Stackright</h2>
+            <p>Not testimonials — outcomes. Measured, verifiable results from organisations in the same operational territory.</p>
+        </div>
+
+        <div class="proof-grid">
+
+            <!-- GARIC -->
+            <div class="proof-card">
+                <div class="proof-logo-wrap">
+                    <img src="https://garic.co.uk/wp-content/uploads/2024/01/garic_logo_blue.svg"
+                         alt="Garic" class="proof-logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="proof-logo-text" style="display:none">Garic</span>
+                </div>
+                <span class="proof-industry">Welfare & Site Equipment Hire — Ian's former employer</span>
+                <div class="proof-stat">400 paper worksheets replaced — invoice disputes significantly reduced</div>
+                <p class="proof-desc">Garic replaced every paper worksheet with BigChange tablets across service operations — eliminating form-filling, cutting data entry hours, and giving management real-time asset condition visibility before units returned to depot. <strong>Ian ran BigChange at Garic. He knows it works.</strong></p>
+                <a href="https://www.bigchange.com/success-stories/bigchange-apps-mobilise-garics-operations-to-boost-efficiency-and-service" target="_blank" class="proof-link">Read Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+            </div>
+
+            <!-- NIXON HIRE -->
+            <div class="proof-card">
+                <div class="proof-logo-wrap">
+                    <img src="https://www.nixonhire.co.uk/static/cms/site/assets/img/NixonHireLogo.svg"
+                         alt="Nixon Hire" class="proof-logo"
+                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <span class="proof-logo-text" style="display:none">Nixon Hire</span>
+                </div>
+                <span class="proof-industry">Site Accommodation, Modular Buildings & Welfare Units</span>
+                <div class="proof-stat">20% workforce productivity uplift — growth absorbed without adding resource</div>
+                <p class="proof-desc">Nixon Hire — a direct sector parallel, supplying modular accommodation and welfare units nationwide — used BigChange to digitise scheduling, replace paper workflows, and boost on-time arrivals by over 10%. Scaled operations without hiring more people.</p>
+                <a href="https://www.bigchange.com/success-stories/nixon-hire-boosts-mobile-workforce-productivity-by-20-percent-with-bigchange-jobwatch" target="_blank" class="proof-link">Read Case Study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================
+     ROI CALCULATOR
+============================================================ -->
+<section id="roi">
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label">Model Your Return</div>
+            <h2>Savings Calculator</h2>
+            <p>Pre-loaded with Stackright's team structure. Adjust to reflect your exact headcount and see the projected annual benefit.</p>
+        </div>
+
+        <div class="calc-wrapper">
+            <div class="calc-inputs">
+                <h3>Your Business Details</h3>
+
+                <div class="calc-field">
+                    <label for="engineers">Field Engineers / Installation Crew <span class="val-display" id="engineers-val">8</span></label>
+                    <input type="range" id="engineers" min="3" max="50" value="8">
+                </div>
+                <div class="calc-field">
+                    <label for="office">Back-Office Staff <span class="val-display" id="office-val">11</span></label>
+                    <input type="range" id="office" min="1" max="30" value="11">
+                </div>
+                <div class="calc-field">
+                    <label for="salary">Average Back-Office Salary (£) <span class="val-display" id="salary-val">£25,000</span></label>
+                    <input type="range" id="salary" min="18000" max="65000" value="25000" step="500">
+                </div>
+                <div class="calc-field">
+                    <label for="snagging">Est. Monthly Snagging Call-Out Cost (£) <span class="val-display" id="snagging-val">£3,000</span></label>
+                    <input type="range" id="snagging" min="0" max="20000" value="3000" step="250">
+                </div>
+
+                <details class="calc-assumptions">
+                    <summary>Key Assumptions
+                        <svg class="chevron" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <ul>
+                        <li>Field productivity gain <span>15%</span></li>
+                        <li>Admin time reduction (office) <span>20%</span></li>
+                        <li>Snagging defence success rate <span>80%</span></li>
+                        <li>Engineer blended hourly cost <span>£35/hr</span></li>
+                        <li>Working days per year <span>252</span></li>
+                    </ul>
+                </details>
+            </div>
+
+            <div class="calc-results">
+                <p class="calc-total-label">Estimated Annual Saving</p>
+                <div class="calc-total-val" id="total-val">£0</div>
+                <p class="calc-total-sub">Total annual business benefit</p>
+
+                <div class="donut-wrap">
+                    <svg class="donut-svg" width="200" height="200" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="80" fill="transparent" stroke="#e2e6ee" stroke-width="28"/>
+                        <circle id="seg-field"   class="donut-seg" cx="100" cy="100" r="80" stroke-dasharray="0 502.65" stroke-dashoffset="0"       stroke="#0072CE"/>
+                        <circle id="seg-office"  class="donut-seg" cx="100" cy="100" r="80" stroke-dasharray="0 502.65" stroke-dashoffset="0"       stroke="#28E289"/>
+                        <circle id="seg-snag"    class="donut-seg" cx="100" cy="100" r="80" stroke-dasharray="0 502.65" stroke-dashoffset="0"       stroke="#FF6B00"/>
+                    </svg>
+                </div>
+                <div class="donut-legend">
+                    <div class="dl-item"><span class="dl-dot" style="background:#0072CE"></span>Field Productivity</div>
+                    <div class="dl-item"><span class="dl-dot" style="background:#28E289"></span>Office Admin</div>
+                    <div class="dl-item"><span class="dl-dot" style="background:#FF6B00"></span>Snagging Defence</div>
+                </div>
+
+                <div class="calc-breakdown">
+                    <details class="breakdown-row">
+                        <summary>Field Productivity Gain
+                            <div class="bdr-right">
+                                <span class="bdr-total" id="field-total">£0</span>
+                                <svg class="chevron" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                        </summary>
+                        <p id="field-detail">Calculation appears here.</p>
+                    </details>
+                    <details class="breakdown-row">
+                        <summary>Office Admin Reduction
+                            <div class="bdr-right">
+                                <span class="bdr-total" id="office-total">£0</span>
+                                <svg class="chevron" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                        </summary>
+                        <p id="office-detail">Calculation appears here.</p>
+                    </details>
+                    <details class="breakdown-row">
+                        <summary>Snagging Call-Out Defence
+                            <div class="bdr-right">
+                                <span class="bdr-total" id="snag-total">£0</span>
+                                <svg class="chevron" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            </div>
+                        </summary>
+                        <p id="snag-detail">Calculation appears here.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <div class="roi-vs-invest" style="margin-top: 2rem;">
+            <div class="rvi-col invest">
+                <h4>Monthly Investment (BigChange)</h4>
+                <div class="rvi-val">£1,879</div>
+                <small style="color:rgba(255,255,255,.4); font-size:0.72rem;">per month exc. VAT</small>
+            </div>
+            <div class="rvi-divider">vs</div>
+            <div class="rvi-col savings">
+                <h4>Annual Business Benefit</h4>
+                <div class="rvi-val" id="roi-annual-val">£0</div>
+                <small style="color:rgba(255,255,255,.4); font-size:0.72rem;">based on your slider inputs above</small>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================
+     IMPLEMENTATION
+============================================================ -->
+<section id="implementation">
+    <div class="container">
+        <div class="section-header center">
+            <div class="section-label green">The Rollout Plan</div>
+            <h2>Implementation Timeline & Support</h2>
+            <p>32 hours of dedicated one-to-one implementation time — configured around Stackright's workflows, not a generic template.</p>
+        </div>
+
+        <div class="gantt-outer">
+            <table class="gantt-table">
+                <thead>
+                    <tr>
+                        <th style="text-align:left; min-width:160px;">Phase</th>
+                        <th>Month 1</th>
+                        <th>Month 2</th>
+                        <th>Month 3</th>
+                        <th>Month 4</th>
+                        <th>Month 5</th>
+                        <th>Month 6</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-title="Discovery, Scoping & System Configuration" data-timeline="Month 1" data-desc="An intensive initial phase covering workflow mapping, requirements capture, and the core BigChange system build — tailored specifically to Stackright's 9-stage operating workflow including all department triggers and automation rules.">
+                        <td class="phase-name">Discovery & Config</td>
+                        <td class="gantt-cell"><span class="gantt-block g-discovery g-span" data-label="Discovery" style="width:100%"></span></td>
+                        <td></td><td></td><td></td><td></td><td></td>
+                    </tr>
+                    <tr data-title="Pilot Training & Soft Go-Live" data-timeline="Month 2" data-desc="Super-users (Ian's key installation crew + one back-office lead) are trained and immediately go live on 2–3 selected pilot projects. Real-world feedback shapes the final configuration before full rollout.">
+                        <td class="phase-name">Pilot & Soft Launch</td>
+                        <td></td>
+                        <td class="gantt-cell"><span class="gantt-block g-pilot g-span" data-label="Pilot" style="width:100%"></span></td>
+                        <td></td><td></td><td></td><td></td>
+                    </tr>
+                    <tr data-title="Full Rollout & Team Training" data-timeline="Month 3" data-desc="Pilot feedback drives rapid refinements. Full training rolls out across all departments — back-office web users, Ian's field crew on tablets, and management dashboards. All workflows confirmed live.">
+                        <td class="phase-name">Rollout & Training</td>
+                        <td></td><td></td>
+                        <td class="gantt-cell"><span class="gantt-block g-rollout g-span" data-label="Rollout" style="width:100%"></span></td>
+                        <td></td><td></td><td></td>
+                    </tr>
+                    <tr data-title="Full Go-Live — BigChange Becomes the Operating System" data-timeline="Month 4" data-desc="BigChange is the primary operational platform for all projects, scheduling, compliance, and customer sign-offs across Stackright. SAP remains for finance — BigChange handles everything operational.">
+                        <td class="phase-name">Full Go-Live</td>
+                        <td></td><td></td><td></td>
+                        <td class="gantt-cell"><span class="gantt-block g-golive g-span" data-label="Go-Live ✓" style="width:100%; color: var(--navy)"></span></td>
+                        <td></td><td></td>
+                    </tr>
+                    <tr data-title="Post Go-Live: Road to Success Support" data-timeline="Months 4–6 & Ongoing" data-desc="Dedicated account management with quarterly check-ins on system adoption, new capabilities, and optimisation opportunities. 24/7 UK-based support from the Leeds HQ throughout.">
+                        <td class="phase-name">Ongoing Support</td>
+                        <td></td><td></td><td></td>
+                        <td class="gantt-cell" colspan="3"><span class="gantt-block g-support g-span" data-label="Ongoing Support" style="width:100%"></span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="gantt-detail-panel" id="gantt-panel">
+            <div class="gdp-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="gdp-content">
+                <div class="gdp-meta" id="gantt-meta">Click any phase above for details</div>
+                <h4 id="gantt-title">Discovery, Scoping & System Configuration</h4>
+                <p id="gantt-desc">An intensive initial phase covering workflow mapping, requirements capture, and the core BigChange system build — tailored specifically to Stackright's 9-stage operating workflow including all department triggers and automation rules.</p>
+            </div>
+        </div>
+
+        <div class="support-grid">
+            <div class="support-card">
+                <img src="https://i.postimg.cc/C5Tx2xqF/Implementation.png" alt="Dedicated Onboarding" onerror="this.src=''; this.style.display='none'">
+                <h4>Dedicated Onboarding Manager</h4>
+                <p>Your implementation specialist works with you for the full 32 hours — scoping, building, and configuring BigChange around Stackright's exact workflows. Not a template. Your process.</p>
+            </div>
+            <div class="support-card">
+                <img src="https://iili.io/KGKGBLX.md.jpg" alt="Project Portal" onerror="this.src=''; this.style.display='none'">
+                <h4>BigChange Project Portal</h4>
+                <p>Track your own implementation in real time. See what's been built, what's pending, and what's next — so you're never in the dark about where your rollout stands.</p>
+            </div>
+            <div class="support-card">
+                <img src="https://iili.io/KErc8eR.md.png" alt="UK Support" onerror="this.src=''; this.style.display='none'">
+                <h4>24/7 UK-Based Support</h4>
+                <p>Leeds HQ. Real people. Not a chatbot. When Ian's at site in Aberdeen at 7am and something needs resolving, there's a BigChange expert ready to pick up the phone.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ============================================================
+     PRICING & NEXT STEPS
+============================================================ -->
+<section id="next-steps">
+    <div class="container">
+        <div class="pricing-card">
+
+            <div class="section-label" style="margin-bottom:1rem;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                The Commercial Package
+            </div>
+
+            <h3>Built for Stackright. Structured as OpEx — No Capital Risk.</h3>
+            <p>Based on everything discussed with Brett and Ian, this package covers all operational needs across Stackright's back-office, field, and management teams — at a monthly investment that Brett described as needing "nothing more than a piece of paper to sign off." This is an OpEx spend on a 36-month contract, with implementation cost amortised monthly. No CapEx. No upfront risk.</p>
+
+
+            <table class="quote-table">
+                <thead>
+                    <tr>
+                        <th>Qty</th>
+                        <th>Product</th>
+                        <th>Unit Price</th>
+                        <th>Monthly Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-label="Qty">11</td>
+                        <td data-label="Product">
+                            <span class="qt-sku">BCA/JobWatchBU</span>
+                            <span class="qt-name">JobWatch Back-Office Web User</span>
+                            <span class="qt-desc">Full CRM, project tracking, scheduling, financial overview, and reporting for all back-office staff — Brett, sales team, technical, production supervisors.</span>
+                        </td>
+                        <td data-label="Unit Price"><span class="qt-unit">£79.95 / mo</span></td>
+                        <td data-label="Monthly Total">£879.45</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Qty">8</td>
+                        <td data-label="Product">
+                            <span class="qt-sku">BCA/JobWatchPLUS/HardWT/Tablet</span>
+                            <span class="qt-name">JobWatch Plus — Rugged Mobile Kit</span>
+                            <span class="qt-desc">Hard-wired vehicle tracking, rugged Android tablet and cradle, JobWatch mobile app with offline capability, sat nav, device management, 500MB data/month (UK), 2-year manufacturer warranty.</span>
+                        </td>
+                        <td data-label="Unit Price"><span class="qt-unit">£99.95 / mo</span></td>
+                        <td data-label="Monthly Total">£799.60</td>
+                    </tr>
+                    <tr>
+                        <td data-label="Qty">1</td>
+                        <td data-label="Product">
+                            <span class="qt-sku">BCA/CSer/Elite</span>
+                            <span class="qt-name">Elite Customer Service Package</span>
+                            <span class="qt-desc">Dedicated onboarding manager, 32 hours of tailored implementation support, ongoing UK-based account management, and Road-to-Success programme.</span>
+                        </td>
+                        <td data-label="Unit Price"><span class="qt-unit">£200.00 / mo</span></td>
+                        <td data-label="Monthly Total">£200.00</td>
+                    </tr>
+                    <tr class="total-row">
+                        <td colspan="3" style="text-align:right; padding-right:1.25rem; font-size:0.85rem; color:#666; font-weight:500;">Monthly Subtotal (exc. VAT)</td>
+                        <td>£1,879.05</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="price-highlight">
+                <div>
+                    <p>That's the full operational platform — for the entire Stackright team — on a monthly spend smaller than a single undefended snagging call-out.</p>
+                </div>
+                <div class="ph-stat">
+                    <span class="ph-val">£1,879</span>
+                    <small>per month exc. VAT</small>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-bottom: 2.25rem;">
+                <a href="https://landing.bigchange.com/PZ6Jatpd0INx2" target="_blank" class="btn btn-navy">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    View Formal Quotation Document
+                </a>
+            </div>
+
+            <div style="border-top: 1px solid var(--grey-200); padding-top: 1.75rem;">
+                <p style="font-weight:700; color:var(--navy); margin-bottom:1rem; font-size:1rem;">What Happens Next</p>
+                <div class="next-steps-list">
+                    <div class="ns-step">
+                        <div class="ns-num">1</div>
+                        <div class="ns-content">
+                            <h4>Internal Board Review</h4>
+                            <p>Brett shares this proposal and the demo recording with the MD and Sales Director to secure internal approval.</p>
+                        </div>
+                    </div>
+                    <div class="ns-step">
+                        <div class="ns-num">2</div>
+                        <div class="ns-content">
+                            <h4>Commercial Follow-Up — Emilio to Call Brett</h4>
+                            <p>Emilio follows up to confirm the internal decision and align on start date. If approved, implementation scope call can be booked within days.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-block">
+                <a href="https://landing.bigchange.com/PZ6Jatpd0INx2" target="_blank" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                    Secure Stackright's Spot — View Formal Quote
+                </a>
+                <p class="cta-sub">Questions? Contact Emilio directly — <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="482d2521242127082a212f2b2029262f2d662b2725">[email&#160;protected]</a></p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="container">
+        <p>Ready to make Stackright unstoppable?</p>
+        <p>This proposal was prepared specifically for Brett Hogarth &amp; Ian Potiatynyk — Stackright / GCH Group.</p>
+        <p style="margin-top:0.75rem">&copy; 2026 BigChange. All rights reserved.</p>
+    </div>
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+(function () {
+    'use strict';
+
+    /* ---- Sticky nav ---- */
+    const nav = document.getElementById('sticky-nav');
+    const hero = document.getElementById('hero');
+    function onScroll () {
+        if (!hero) return;
+        const heroBottom = hero.getBoundingClientRect().bottom;
+        nav.classList.toggle('visible', heroBottom < 0);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* ---- ROI Calculator ---- */
+    const inputs = {
+        engineers: document.getElementById('engineers'),
+        office:    document.getElementById('office'),
+        salary:    document.getElementById('salary'),
+        snagging:  document.getElementById('snagging'),
+    };
+    const displays = {
+        engineers: document.getElementById('engineers-val'),
+        office:    document.getElementById('office-val'),
+        salary:    document.getElementById('salary-val'),
+        snagging:  document.getElementById('snagging-val'),
+    };
+    const EL = {
+        total:      document.getElementById('total-val'),
+        roiAnnual:  document.getElementById('roi-annual-val'),
+        fieldTotal: document.getElementById('field-total'),
+        fieldDet:   document.getElementById('field-detail'),
+        offTotal:   document.getElementById('office-total'),
+        offDet:     document.getElementById('office-detail'),
+        snagTotal:  document.getElementById('snag-total'),
+        snagDet:    document.getElementById('snag-detail'),
+        segField:   document.getElementById('seg-field'),
+        segOffice:  document.getElementById('seg-office'),
+        segSnag:    document.getElementById('seg-snag'),
+    };
+
+    function fmt(n) { return '£' + Math.round(n).toLocaleString('en-GB'); }
+
+    function calcROI () {
+        const eng    = +inputs.engineers.value;
+        const off    = +inputs.office.value;
+        const sal    = +inputs.salary.value;
+        const snag   = +inputs.snagging.value;
+
+        displays.engineers.textContent = eng;
+        displays.office.textContent    = off;
+        displays.salary.textContent    = '£' + sal.toLocaleString('en-GB');
+        displays.snagging.textContent  = '£' + snag.toLocaleString('en-GB');
+
+        // Field productivity: 15% of 8hr day @ £35/hr × 252 days
+        const fieldSaving  = eng  * 0.15 * 8 * 35 * 252;
+        // Office admin: 20% of salary × headcount
+        const officeSaving = off  * sal  * 0.20;
+        // Snagging defence: 80% of monthly × 12
+        const snagSaving   = snag * 0.80 * 12;
+
+        const total = fieldSaving + officeSaving + snagSaving;
+
+        EL.total.textContent     = fmt(total);
+        EL.roiAnnual.textContent = fmt(total);
+        EL.fieldTotal.textContent= fmt(fieldSaving);
+        EL.offTotal.textContent  = fmt(officeSaving);
+        EL.snagTotal.textContent = fmt(snagSaving);
+
+        EL.fieldDet.textContent = `${eng} field crew × 15% productivity gain (≈1.2 hrs/day) @ £35/hr × 252 working days per year.`;
+        EL.offDet.textContent   = `${off} office staff × 20% admin time reduction × average salary of £${sal.toLocaleString('en-GB')}.`;
+        EL.snagDet.textContent  = `£${snag.toLocaleString('en-GB')}/month in snagging call-outs × 80% successfully defended with digital evidence × 12 months.`;
+
+        // Donut chart
+        const circ = 502.65;
+        const safe = total || 1;
+        const fPct = fieldSaving  / safe;
+        const oPct = officeSaving / safe;
+        const sPct = snagSaving   / safe;
+
+        const fDash = fPct * circ;
+        const oDash = oPct * circ;
+        const sDash = sPct * circ;
+
+        EL.segField.style.strokeDasharray  = `${fDash} ${circ}`;
+        EL.segOffice.style.strokeDasharray = `${oDash} ${circ}`;
+        EL.segOffice.style.strokeDashoffset = `-${fDash}`;
+        EL.segSnag.style.strokeDasharray   = `${sDash} ${circ}`;
+        EL.segSnag.style.strokeDashoffset  = `-${fDash + oDash}`;
+    }
+
+    Object.values(inputs).forEach(function(inp) {
+        if (inp) inp.addEventListener('input', calcROI);
+    });
+    calcROI();
+
+    /* ---- Gantt interaction ---- */
+    const ganttRows = document.querySelectorAll('.gantt-table tbody tr[data-title]');
+    const gTitle    = document.getElementById('gantt-title');
+    const gMeta     = document.getElementById('gantt-meta');
+    const gDesc     = document.getElementById('gantt-desc');
+    const gPanel    = document.getElementById('gantt-panel');
+
+    ganttRows.forEach(function(row) {
+        row.style.cursor = 'pointer';
+        row.addEventListener('click', function () {
+            if (!gTitle) return;
+            gPanel.style.opacity = '0.4';
+            setTimeout(function () {
+                gTitle.textContent = row.dataset.title;
+                gMeta.textContent  = row.dataset.timeline;
+                gDesc.textContent  = row.dataset.desc;
+                gPanel.style.opacity = '1';
+            }, 120);
+            ganttRows.forEach(function(r) { r.style.background = ''; });
+        });
+    });
+
+    if (gPanel) { gPanel.style.transition = 'opacity 0.2s ease'; }
+
+})();
+</script>
+
+</body>
+</html>
